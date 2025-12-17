@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="format-detection" content="telephone=no">
+    <title>DentalCare Clinic</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        
+        /* --- Global Styles --- */
+        * {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif;}
+        body {line-height:1.6; color:#333; background:#f9f9f9;}
+        a {text-decoration:none; color:inherit;}
+        img {max-width:100%; display:block;}
+
+        /* --- Header --- */
+        header {
+            background:#2D9CDB;
+            color:#fff;
+            padding:20px 0;
+            position:sticky;
+            top:0;
+            z-index:1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        nav {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            width:90%;
+            margin:auto;
+        }
+        nav ul {
+            display:flex;
+            list-style:none;
+            transition: all 0.3s;
+        }
+        nav li {margin-left:20px;}
+        nav a {
+            color:#fff;
+            font-weight:bold;
+            transition:color 0.3s;
+        }
+        nav a:hover {color:#FFD700;}
+        .menu-toggle {display:none; font-size:1.8rem; cursor:pointer;}
+
+        /* --- Hero Section --- */
+        .hero {
+            background: url('S.png') no-repeat center center/cover;
+            height:90vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:#fff;
+            flex-direction:column;
+            padding:0 20px;
+            position:relative;
+        }
+        .hero::before {
+            content:'';
+            position:absolute;
+            top:0; left:0;
+            width:100%; height:100%;
+            background: rgba(0,0,0,0.4);
+            z-index:1;
+        }
+        .hero h1, .hero p, .hero .btn {
+            position:relative;
+            z-index:2;
+        }
+        .hero h1 {font-size:3rem; margin-bottom:20px;}
+        .hero p {font-size:1.2rem; margin-bottom:30px;}
+        .hero .btn {
+            padding:15px 30px;
+            background: linear-gradient(135deg, #FFD700, #FFC300);
+            color:#333;
+            font-weight:bold;
+            border-radius:8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* --- Sections --- */
+        section {
+            padding:80px 0;
+            width:90%;
+            margin:auto;
+        }
+        .section-title {text-align:center; margin-bottom:50px;}
+        .section-title h2 {font-size:2.5rem; color:#2D9CDB;}
+
+        /* --- Cards --- */
+        .services, .team, .testimonials, .blog-posts {
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+            gap:30px;
+        }
+        .card {
+            background:#f4f4f4;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .card:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: linear-gradient(145deg, #f4f4f4, #e0f0ff);
+        }
+        .card img {width:100px; height:100px; border-radius:50%; margin-bottom:15px;}
+
+        /* --- Buttons --- */
+        .btn-primary {display:inline-block; padding:10px 20px; background:#2D9CDB; color:#fff; border-radius:5px; margin-top:15px; transition:0.3s;}
+        .btn-primary:hover {background:#1b6fa5;}
+
+        /* --- Forms --- */
+        form {
+            display:flex;
+            flex-direction:column;
+            max-width:500px;
+            margin:auto;
+        }
+        form input, form textarea {
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:5px;
+            border:1px solid #ccc;
+            font-size:1rem;
+        }
+        form button {
+            padding:15px;
+            border:none;
+            border-radius:5px;
+            background:#2D9CDB;
+            color:#fff;
+            font-size:1rem;
+            cursor:pointer;
+            transition:0.3s;
+        }
+        form button:hover {background:#1b6fa5;}
+
+        /* --- Footer --- */
+        footer {
+            background:#333;
+            color:#fff;
+            text-align:center;
+            padding:30px 0;
+        }
+        footer a {color:#FFD700;}
+
+        /* --- Section Background Variations --- */
+        #about {background: linear-gradient(to right, #ffffff, #eaf6ff);}
+        #services {background: #f9f9f9;}
+        #appointments {background: #eef9f9;}
+        #blog {background: linear-gradient(to bottom, #ffffff, #f0f8ff);}
+        #contact {background:#f9f9f9;}
+
+        /* --- Responsive --- */
+        @media (max-width:768px) {
+            nav ul {
+                flex-direction:column;
+                background:#2D9CDB;
+                position:absolute;
+                top:70px;
+                right:0;
+                width:200px;
+                display:none;
+            }
+            nav ul.active {display:flex;}
+            nav li {margin:15px 0;}
+            .menu-toggle {display:block;}
+            .hero h1 {font-size:2.2rem;}
+        }
+
+#phone-link {
+  color: #0066cc;              /* blue */
+  text-decoration: underline; /* underline */
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+#phone-link:hover {
+  color: #004999;              /* darker blue on hover */
+}
+
+#phone-link:active {
+  opacity: 0.8;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo"><h1>Goodwill Dental and Cosmetic Clinic</h1></div>
+            <ul id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#appointments">Appointments</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact">Location</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 data-aos="fade-down">We want to make you smile.</h1>
+        <p data-aos="fade-up">Providing gentle, professional dental care for the whole family.</p>
+        <a href="#appointments" class="btn" data-aos="zoom-in">Book an Appointment via WhatsApp</a>
+    </section>
+
+    <!-- About Us -->
+    <section id="about">
+        <div class="section-title" data-aos="fade-up">
+            <h2>About Us</h2>
+        </div>
+        <p style="text-align:center; max-width:800px; margin:auto;" data-aos="fade-up">
+            At DentalCare, we are committed to providing gentle, professional dental care for every patient. 
+            Our experienced team uses modern equipment to ensure comfortable, personalized care for your family.
+        </p>
+        <div class="team" style="margin-top:40px;">
+            <div class="card" data-aos="fade-right">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. John">
+                <h3>Dr. Manju Chauhan</h3>
+                <p>Lead Dentist with over 15 years of clinical experience, having successfully completed more than 3,000 dental procedures.</p>
+            </div>
+            <div class="card" data-aos="fade-left">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Jane">
+                <h3>Dr. Ram Kumar</h3>
+                <p>Orthodontist specialized in Invisalign and braces for all ages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Our Services</h2>
+        </div>
+        <div class="services">
+            <div class="card" data-aos="zoom-in">
+                <h3><i class="fas fa-tooth"></i> Teeth Cleaning</h3>
+                <p>Professional cleaning to keep your smile sparkling and healthy.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="100">
+                <h3><i class="fas fa-tooth"></i> Dental Implants</h3>
+                <p>Restore missing teeth and regain your confident smile.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="200">
+                <h3><i class="fas fa-tooth"></i> Orthodontics</h3>
+                <p>Straighten teeth with braces or Invisalign for all ages.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="300">
+                <h3><i class="fas fa-smile"></i> Cosmetic Dentistry</h3>
+                <p>Enhance your smile with whitening, veneers, and more.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointments via WhatsApp -->
+    <section id="appointments">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Book an Appointment</h2>
+        </div>
+        <form id="whatsappForm" data-aos="fade-up" data-aos-delay="100">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="text" id="service" placeholder="Service Needed" required>
+            <button type="submit" class="btn">Book via WhatsApp</button>
+        </form>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Dental Tips & Articles</h2>
+        </div>
+        <div class="blog-posts">
+            <div class="card" data-aos="fade-up">
+                <h3>5 Tips for Healthy Teeth</h3>
+                <p>Learn the best practices to maintain a clean and healthy smile.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <h3>When to Consider Dental Implants</h3>
+                <p>Understand if dental implants are the right choice for you.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <h3>Overcoming Dental Anxiety</h3>
+                <p>Helpful tips to feel calm and comfortable at your visit.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Contact Us</h2>
+        </div>
+        <p style="text-align:center; max-width:600px; margin:auto;" data-aos="fade-up">
+            Balaji Sagar 15, Plot no H -113 A, Lakshman marg, 137-138, Link Rd, near Kedia Mandir, Sirsi, Hathod, Jaipur, Rajasthan 302044 | Phone-no:<a id="phone-link" href="tel:1234567890" style="color:#000">
+  1234567890
+</a>
+
+        </p>
+        <div style="margin-top:40px;" data-aos="fade-up" data-aos-delay="100">
+           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1495.4609644683862!2d75.67588785722737!3d26.940741579638185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396c4d73dbcef5e9%3A0x1d41f96bc4756b8e!2sGoodwill%20Dental%20and%20Cosmetic%20Clinic!5e0!3m2!1sen!2sin!4v1765976232632!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+            <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.907458253277!2d90.3939930154243!3d23.780887484571554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b1748f11f9%3A0x7aa7e6f8b2b1f9aa!2sDhaka!5e0!3m2!1sen!2sbd!4v1577852087810!5m2!1sen!2sbd" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe> -->
+
+<!-- <div id="map" style="width:100%; height:400px;"></div>
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"
+  async defer></script> -->
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 DentalCare Clinic. All Rights Reserved. | <a href="#">Privacy Policy</a></p>
+    </footer>
+
+    <!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS animations
+  AOS.init({ duration: 1000, once: true });
+
+  // Toggle mobile menu
+  function toggleMenu() {
+    const navLinks = document.getElementById('nav-links');
+    if(navLinks) {
+      navLinks.classList.toggle('active');
+    }
+  }
+
+  // WhatsApp Booking Form Handler
+  const whatsappForm = document.getElementById('whatsappForm');
+  if (whatsappForm) {
+    whatsappForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name')?.value || '';
+      const service = document.getElementById('service')?.value || '';
+      const phone = "917758080976"; // Replace with your WhatsApp number
+      if (!name || !service) {
+        alert("Please fill in all fields before submitting.");
+        return;
+      }
+      const message = `Hello, my name is ${name}. I want to book a dental appointment for ${service}.`;
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+  }
+</script>
+
+</body>
+</html>
